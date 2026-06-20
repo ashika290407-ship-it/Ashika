@@ -1,0 +1,70 @@
+.about-grid {
+  display: grid;
+  grid-template-columns: 0.85fr 1.15fr;
+  gap: var(--space-7);
+  align-items: center;
+}
+
+.about-card {
+  position: relative;
+  padding: var(--space-6) var(--space-4);
+  border-radius: var(--radius-lg);
+  background: var(--gradient-primary);
+  overflow: hidden;
+  min-height: 240px;
+  display: flex;
+  align-items: center;
+}
+
+.about-card-glow {
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  background: var(--color-yellow);
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.45;
+  top: -60px;
+  right: -60px;
+}
+
+.about-quote {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-display);
+  font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+  color: #fff;
+  line-height: 1.35;
+}
+
+.about-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.about-fact {
+  font-size: 0.82rem;
+}
+
+.about-content .eyebrow {
+  margin-bottom: var(--space-2);
+}
+
+.about-text {
+  color: var(--color-ink-soft);
+  margin-bottom: var(--space-3);
+  max-width: 560px;
+}
+
+.about-text:last-of-type {
+  margin-bottom: 0;
+}
+
+@media (max-width: 900px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-5);
+  }
+}

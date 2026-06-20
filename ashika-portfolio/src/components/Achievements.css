@@ -1,0 +1,76 @@
+.achievement-spotlight {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  background: var(--gradient-primary);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+  position: relative;
+  overflow: hidden;
+}
+
+.achievement-spotlight::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(circle, rgba(255, 255, 255, 0.25) 1.6px, transparent 1.6px);
+  background-size: 26px 26px;
+  opacity: 0.25;
+}
+
+.achievement-icon {
+  position: relative;
+  z-index: 1;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: var(--gradient-accent);
+  color: var(--color-blue-deep);
+  font-size: 2.1rem;
+  box-shadow: 0 16px 32px -10px rgba(0, 0, 0, 0.4);
+  animation: pulseRing 2.6s ease-in-out infinite;
+}
+
+@keyframes pulseRing {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 210, 63, 0.5), 0 16px 32px -10px rgba(0, 0, 0, 0.4); }
+  50% { box-shadow: 0 0 0 14px rgba(255, 210, 63, 0), 0 16px 32px -10px rgba(0, 0, 0, 0.4); }
+}
+
+.achievement-body {
+  position: relative;
+  z-index: 1;
+}
+
+.achievement-body .eyebrow {
+  color: #fff;
+}
+
+.achievement-body .eyebrow::before {
+  background: var(--color-yellow);
+}
+
+.achievement-body h3 {
+  font-size: var(--fs-h3);
+  color: #fff;
+  margin-bottom: 6px;
+}
+
+.achievement-body p {
+  color: rgba(255, 255, 255, 0.85);
+  max-width: 560px;
+}
+
+.achievement-body em {
+  color: var(--color-yellow);
+  font-style: italic;
+}
+
+@media (max-width: 640px) {
+  .achievement-spotlight {
+    flex-direction: column;
+    text-align: center;
+  }
+}

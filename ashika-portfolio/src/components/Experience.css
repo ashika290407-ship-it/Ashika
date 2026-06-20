@@ -1,0 +1,96 @@
+.timeline {
+  display: flex;
+  flex-direction: column;
+  max-width: 720px;
+}
+
+.timeline-item {
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  gap: var(--space-3);
+}
+
+.timeline-marker {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.timeline-dot {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--gradient-primary);
+  color: var(--color-yellow);
+  font-size: 1.1rem;
+  box-shadow: 0 10px 22px -10px var(--shadow-color);
+  flex-shrink: 0;
+}
+
+.timeline-line {
+  flex: 1;
+  width: 2px;
+  margin: 6px 0;
+  background-image: linear-gradient(var(--color-border) 50%, transparent 50%);
+  background-size: 2px 12px;
+  min-height: 60px;
+}
+
+.timeline-card {
+  background: var(--color-card);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: var(--space-4);
+  margin-bottom: var(--space-4);
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease), border-color 0.35s var(--ease);
+}
+
+.timeline-card:hover {
+  transform: translateX(6px);
+  box-shadow: 0 18px 36px -22px var(--shadow-color);
+  border-color: var(--color-blue);
+}
+
+.timeline-card.is-featured {
+  background: linear-gradient(135deg, rgba(45, 91, 255, 0.07), rgba(255, 210, 63, 0.08));
+  border-color: var(--color-blue-light);
+}
+
+.timeline-type {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-blue);
+  background: rgba(45, 91, 255, 0.1);
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  margin-bottom: var(--space-1);
+}
+
+[data-theme='dark'] .timeline-type {
+  color: var(--color-yellow);
+  background: rgba(255, 210, 63, 0.12);
+}
+
+.timeline-card h3 {
+  font-size: 1.1rem;
+  margin-top: 6px;
+  margin-bottom: 4px;
+}
+
+.timeline-meta {
+  display: inline-block;
+  font-size: 0.8rem;
+  color: var(--color-ink-soft);
+  font-style: italic;
+  margin-bottom: var(--space-2);
+}
+
+.timeline-card p {
+  color: var(--color-ink-soft);
+  font-size: 0.95rem;
+}
